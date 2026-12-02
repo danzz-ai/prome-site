@@ -1131,7 +1131,7 @@
                 <div class="code-box" id="codeHttp">
                   <div class="cb-bar"><span>pretrade.js</span><button class="copy-btn" type="button" data-copy="codeHttpPre">Copy</button></div>
                   <pre id="codeHttpPre"><code><span class="cm">// one call before every trade, on Elysium (chain 99901)</span>
-<span class="kw">const</span> r = <span class="kw">await</span> fetch(<span class="st">'https://promeagent.app/api/guard/pretrade'</span>, {
+<span class="kw">const</span> r = <span class="kw">await</span> fetch(<span class="st">'https://promeagent.com/api/guard/pretrade'</span>, {
   method: <span class="st">'POST'</span>,
   headers: { <span class="st">'content-type'</span>: <span class="st">'application/json'</span> },
   body: JSON.stringify({ token, side: <span class="st">'buy'</span>, priceUsd }),
@@ -1149,7 +1149,7 @@
   <span class="st">"mcpServers"</span>: {
     <span class="st">"prome"</span>: {
       <span class="st">"type"</span>: <span class="st">"http"</span>,
-      <span class="st">"url"</span>: <span class="st">"https://promeagent.app/mcp/guard"</span>
+      <span class="st">"url"</span>: <span class="st">"https://promeagent.com/mcp/guard"</span>
     }
   }
 }</code></pre>
@@ -1408,23 +1408,23 @@
 
           <div class="tab-panel" data-panel="http">
             <div class="code-box">
-              <div class="cb-bar"><span>promeagent.app/api/guard</span><button class="copy-btn" type="button" data-copy="gpHttpPre">Copy</button></div>
+              <div class="cb-bar"><span>promeagent.com/api/guard</span><button class="copy-btn" type="button" data-copy="gpHttpPre">Copy</button></div>
               <pre id="gpHttpPre"><code><span class="cm"># pre-trade verdict</span>
-curl -s https://promeagent.app/api/guard/pretrade \
+curl -s https://promeagent.com/api/guard/pretrade \
   -H 'content-type: application/json' \
   -d '{"token":"0xbA876237B0F021A6c6D852d6c26E107997cC5E81","side":"buy","priceUsd":67.16}'
 
 <span class="cm"># identity — is this address the canonical token?</span>
-curl -s 'https://promeagent.app/api/guard/identity?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
+curl -s 'https://promeagent.com/api/guard/identity?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
 
 <span class="cm"># market state — oracle price, age, frozen flag</span>
-curl -s 'https://promeagent.app/api/guard/market-state?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
+curl -s 'https://promeagent.com/api/guard/market-state?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
 
 <span class="cm"># position value — balance x oracle price</span>
-curl -s 'https://promeagent.app/api/guard/position-value?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81&amp;balance=10'
+curl -s 'https://promeagent.com/api/guard/position-value?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81&amp;balance=10'
 
 <span class="cm"># the canonical token list</span>
-curl -s https://promeagent.app/api/guard/tokens</code></pre>
+curl -s https://promeagent.com/api/guard/tokens</code></pre>
             </div>
           </div>
 
@@ -1435,7 +1435,7 @@ curl -s https://promeagent.app/api/guard/tokens</code></pre>
   "mcpServers": {
     "prome-guard": {
       "type": "http",
-      "url": "https://promeagent.app/mcp/guard"
+      "url": "https://promeagent.com/mcp/guard"
     }
   }
 }
@@ -1451,7 +1451,7 @@ curl -s https://promeagent.app/api/guard/tokens</code></pre>
           <div class="tab-panel" data-panel="js" hidden>
             <div class="code-box">
               <div class="cb-bar"><span>agent.mjs</span><button class="copy-btn" type="button" data-copy="gpJsPre">Copy</button></div>
-              <pre id="gpJsPre"><code><span class="kw">import</span> { preTrade } <span class="kw">from</span> <span class="st">'https://promeagent.app/sdk/prome.mjs'</span>;
+              <pre id="gpJsPre"><code><span class="kw">import</span> { preTrade } <span class="kw">from</span> <span class="st">'https://promeagent.com/sdk/prome.mjs'</span>;
 
 <span class="kw">const</span> v = <span class="kw">await</span> preTrade({
   token: <span class="st">'0xbA876237B0F021A6c6D852d6c26E107997cC5E81'</span>, <span class="cm">// WHYPE</span>
@@ -1498,7 +1498,7 @@ curl -s https://promeagent.app/api/guard/tokens</code></pre>
             It never moves funds and never asks for a signature.
           </p>
           <p class="preview-note">
-            <strong>Live endpoints.</strong> The endpoints above run on the Prome guard API (canonical host promeagent.app, live there once the domain is attached). The checker on this page calls the same API — it is not a live on-chain call: no PromeGuard contract is deployed yet.
+            <strong>Live endpoints.</strong> The endpoints above run on the Prome guard API (canonical host promeagent.com, live there now that the domain is attached). The checker on this page calls the same API — it is not a live on-chain call: no PromeGuard contract is deployed yet.
           </p>
         </div>
       </section>
@@ -1588,7 +1588,7 @@ Never guess a price, an address or a balance.</code></pre>
                 </div>
 
                 <h3><span class="step-tag">Step 2</span>Add the MCP server</h3>
-                <div class="server-url"><span class="su-label">Server URL</span><span>https://promeagent.app/mcp/guard</span></div>
+                <div class="server-url"><span class="su-label">Server URL</span><span>https://promeagent.com/mcp/guard</span></div>
                 <div class="tabs" role="tablist" aria-label="MCP client setup" style="margin-top:6px;">
                   <button class="dtab-btn sel" type="button" role="tab" aria-selected="true" data-dtab="cc">CLAUDE CODE</button>
                   <button class="dtab-btn" type="button" role="tab" aria-selected="false" data-dtab="cursor">CURSOR AND OTHERS</button>
@@ -1597,7 +1597,7 @@ Never guess a price, an address or a balance.</code></pre>
                 <div class="dtab-panel" data-dpanel="cc">
                   <div class="code-box">
                     <div class="cb-bar"><span>terminal</span><button class="copy-btn" type="button" data-copy="docCcPre">Copy</button></div>
-                    <pre id="docCcPre"><code>claude mcp add --transport http prome https://promeagent.app/mcp/guard</code></pre>
+                    <pre id="docCcPre"><code>claude mcp add --transport http prome https://promeagent.com/mcp/guard</code></pre>
                   </div>
                 </div>
                 <div class="dtab-panel" data-dpanel="cursor" hidden>
@@ -1607,7 +1607,7 @@ Never guess a price, an address or a balance.</code></pre>
   "mcpServers": {
     "prome": {
       "type": "http",
-      "url": "https://promeagent.app/mcp/guard"
+      "url": "https://promeagent.com/mcp/guard"
     }
   }
 }</code></pre>
@@ -1620,7 +1620,7 @@ Never guess a price, an address or a balance.</code></pre>
   "mcpServers": {
     "prome": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://promeagent.app/mcp/guard"]
+      "args": ["-y", "mcp-remote", "https://promeagent.com/mcp/guard"]
     }
   }
 }</code></pre>
@@ -1769,23 +1769,23 @@ Never guess a price, an address or a balance.</code></pre>
                 <h2>HTTP API</h2>
                 <p>The guard is a plain HTTP API, usable from any language. All endpoints are read-only: they never move funds and never ask for a signature.</p>
                 <div class="code-box">
-                  <div class="cb-bar"><span>promeagent.app/api/guard</span><button class="copy-btn" type="button" data-copy="docHttpPre">Copy</button></div>
+                  <div class="cb-bar"><span>promeagent.com/api/guard</span><button class="copy-btn" type="button" data-copy="docHttpPre">Copy</button></div>
                   <pre id="docHttpPre"><code><span class="cm"># pre-trade verdict — allow / defer / block, with reasons</span>
-curl -s https://promeagent.app/api/guard/pretrade \
+curl -s https://promeagent.com/api/guard/pretrade \
   -H 'content-type: application/json' \
   -d '{"token":"0xbA876237B0F021A6c6D852d6c26E107997cC5E81","side":"buy","priceUsd":67.16}'
 
 <span class="cm"># identity — is this address the canonical token?</span>
-curl -s 'https://promeagent.app/api/guard/identity?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
+curl -s 'https://promeagent.com/api/guard/identity?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
 
 <span class="cm"># market state — oracle price, age, frozen flag</span>
-curl -s 'https://promeagent.app/api/guard/market-state?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
+curl -s 'https://promeagent.com/api/guard/market-state?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81'
 
 <span class="cm"># position value — balance x oracle price</span>
-curl -s 'https://promeagent.app/api/guard/position-value?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81&amp;balance=10'
+curl -s 'https://promeagent.com/api/guard/position-value?token=0xbA876237B0F021A6c6D852d6c26E107997cC5E81&amp;balance=10'
 
 <span class="cm"># the canonical token list</span>
-curl -s https://promeagent.app/api/guard/tokens</code></pre>
+curl -s https://promeagent.com/api/guard/tokens</code></pre>
                 </div>
               </section>
 
@@ -1793,7 +1793,7 @@ curl -s https://promeagent.app/api/guard/tokens</code></pre>
               <section class="docs-sec" id="docs-mcp">
                 <h2>MCP</h2>
                 <p>The same guard, as an MCP server over HTTP — for any MCP-capable agent, no SDK and no keys.</p>
-                <div class="server-url"><span class="su-label">Server URL</span><span>https://promeagent.app/mcp/guard</span></div>
+                <div class="server-url"><span class="su-label">Server URL</span><span>https://promeagent.com/mcp/guard</span></div>
                 <p>It exposes the four tools from the install step: <code class="ic">prome_check_identity</code>, <code class="ic">prome_market_state</code>, <code class="ic">prome_pretrade</code> and <code class="ic">prome_position_value</code>. Generic config, for clients that take a JSON file:</p>
                 <div class="code-box">
                   <div class="cb-bar"><span>mcp.json</span><button class="copy-btn" type="button" data-copy="docMcpPre">Copy</button></div>
@@ -1801,7 +1801,7 @@ curl -s https://promeagent.app/api/guard/tokens</code></pre>
   "mcpServers": {
     "prome": {
       "type": "http",
-      "url": "https://promeagent.app/mcp/guard"
+      "url": "https://promeagent.com/mcp/guard"
     }
   }
 }</code></pre>

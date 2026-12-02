@@ -1,4 +1,4 @@
-# Prome — promeagent.app
+# Prome — promeagent.com
 
 Crash-test AI trading agents on Elysium before they trade live. Research preview.
 
@@ -14,8 +14,7 @@ Crash-test AI trading agents on Elysium before they trade live. Research preview
 
 ## API
 
-Canonical host: `https://promeagent.app` (domain not attached yet — live first on the
-Vercel deployment URL). All `/api/*` endpoints are public, CORS-open, JSON.
+Canonical host: `https://promeagent.com` (purchased 2 Dec 2026, $12.03 first year; renews $12.03/yr). All `/api/*` endpoints are public, CORS-open, JSON.
 
 ### Guard — `/api/guard/*`
 
@@ -81,8 +80,7 @@ indexer, other tokens a wallet holds are not enumerated (stated in the response)
 ## Deploy
 
 Push to `main` → Vercel auto-deploys. Project: `prome-site` (team
-tradeonmobx-3420). Domain `promeagent.app` to be attached after purchase
-(free with the Pro plan, first year; renews $15/yr).
+tradeonmobx-3420). Domain `promeagent.com` purchased 2 Dec 2026 ($12.03 first year, renews $12.03/yr) and attached to project `prome-site`.
 
 ## Local test
 

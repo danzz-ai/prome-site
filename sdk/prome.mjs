@@ -1,5 +1,5 @@
 // Prome guard SDK — posts to the same-origin guard API, so it works on any
-// host (the Vercel deployment, or promeagent.app once the domain is attached).
+// host (the Vercel deployment, or promeagent.com once the domain is attached).
 // No API key. Read-only: the guard never moves funds and never asks for a signature.
 
 const BASE = '';
