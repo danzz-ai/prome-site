@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/api/mcp/guard","source":"/mcp/guard"}]}
+{"rewrites":[{"destination":"/api/mcp","source":"/mcp/guard"}]}

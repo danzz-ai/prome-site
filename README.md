@@ -6,6 +6,11 @@ Crash-test AI trading agents on Elysium before they trade live. Research preview
   (`#/lab`, `#/guard`, `#/docs`). The Guard checker and Position value call the
   API below; the local preview simulation is the fallback when the API is unreachable.
 - Backend: Vercel serverless functions under `api/` (Node, no dependencies).
+  Consolidated to 4 functions (Hobby limit is 12 per deployment):
+  `api/guard/[...route].js`, `api/test/[...route].js`, `api/mcp.js`,
+  `api/wallet.js`; the per-endpoint handlers live in `api/_lib/`
+  (underscore-prefixed, so Vercel does not count them as functions).
+  Public URLs are unchanged.
 
 ## API
 
@@ -81,5 +86,6 @@ tradeonmobx-3420). Domain `promeagent.app` to be attached after purchase
 
 ## Local test
 
-`node /tmp/prome-api-test.js` exercises every handler with mocked req/res
-(24 checks, incl. live Hyperliquid + Elysium RPC calls).
+`node /tmp/prome-api-test2.js` exercises every consolidated handler with
+mocked req/res (27 checks, incl. live Hyperliquid + Elysium RPC calls and a
+function-count check).
