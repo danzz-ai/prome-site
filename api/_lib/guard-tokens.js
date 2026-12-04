@@ -9,6 +9,6 @@ module.exports = async (req, res) => {
       symbol: t.symbol, name: t.name, address: t.address,
       decimals: t.decimals, oracle: t.oracle,
     })),
-    note: 'Any other address is blocked, whatever its name or symbol. $PROME does not exist: there is no token contract to list.',
+    note: 'Any other address is blocked, whatever its name or symbol. $PROME is not a canonical trading token, so it is not on this list.',
   });
 };

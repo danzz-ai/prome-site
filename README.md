@@ -37,7 +37,7 @@ Prices: WHYPE/HYPE are the live Hyperliquid mid when reachable, otherwise the
 sample oracle prices from the 30 Nov 2026 preview run (WHYPE $67.155, kHYPE
 $41.16), labelled `source: "sample"`. There is **no PromeGuard contract
 deployed yet** — this API does not read any on-chain guard contract, and
-`$PROME` does not exist.
+`$PROME` is live since 4 Dec 2026: `0x6160597758a98a44fedc0078dd290a9f1805274e`.
 
 ### MCP — `/mcp/guard`
 
